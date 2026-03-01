@@ -1,1 +1,559 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SIGNAL/X">
+<meta name="theme-color" content="#080810">
+<title>SIGNAL/X — Onafhankelijk Nieuws</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#080810; --surf:#0e0e1a; --surf2:#141425;
+  --bdr:#1c1c35; --bdr2:#252540;
+  --accent:#c8ff00; --red:#ff4466; --green:#00e88f;
+  --warn:#ffaa00; --orange:#f7931a; --purple:#aa44ff; --blue:#1da1f2;
+  --tx:#e0e0f0; --tx2:#9090b0; --tx3:#484868;
+  --r:14px; --rsm:10px;
+  --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
+  --sal:env(safe-area-inset-left,0px); --sar:env(safe-area-inset-right,0px);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{-webkit-text-size-adjust:100%;}
+body{background:var(--bg);color:var(--tx);font-family:'Space Grotesk',sans-serif;min-height:100dvh;overflow-x:hidden;-webkit-font-smoothing:antialiased;overscroll-behavior-y:none;}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(200,255,0,.012) 1px,transparent 1px),linear-gradient(90deg,rgba(200,255,0,.012) 1px,transparent 1px);background-size:44px 44px;}
+body::after{content:'';position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;height:260px;pointer-events:none;z-index:0;background:radial-gradient(ellipse 70% 100% at 50% 0%,rgba(200,255,0,.05) 0%,transparent 70%);}
+.page{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:calc(var(--sat) + 16px) calc(var(--sar) + 16px) calc(var(--sab) + 100px) calc(var(--sal) + 16px);}
 
+/* HEADER */
+.hd{display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid var(--bdr);margin-bottom:20px;gap:10px;}
+.hd-logo{display:flex;align-items:center;gap:10px;}
+.hd-icon{width:34px;height:34px;border-radius:9px;background:var(--accent);flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.hd-icon svg{width:17px;height:17px;}
+.hd-name{font-size:18px;font-weight:700;letter-spacing:-.3px;}
+.hd-name em{color:var(--accent);font-style:normal;}
+.hd-sub{font-size:9px;color:var(--tx3);letter-spacing:2px;text-transform:uppercase;font-family:'Fira Code',monospace;margin-top:1px;}
+.hd-right{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.live-pill{display:flex;align-items:center;gap:5px;background:rgba(255,68,102,.1);border:1px solid rgba(255,68,102,.3);border-radius:20px;padding:3px 9px;font-size:9px;font-weight:700;letter-spacing:1.5px;color:var(--red);text-transform:uppercase;font-family:'Fira Code',monospace;}
+.live-dot{width:5px;height:5px;background:var(--red);border-radius:50%;animation:blink 1.3s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+.clock-txt{font-family:'Fira Code',monospace;font-size:11px;color:var(--tx3);}
+
+/* TICKER */
+.ticker{display:flex;overflow:hidden;background:var(--surf);border:1px solid var(--bdr);border-radius:var(--rsm);margin-bottom:20px;}
+.ticker-tag{background:var(--accent);color:#000;font-weight:700;font-size:8px;letter-spacing:1.5px;text-transform:uppercase;padding:0 12px;flex-shrink:0;display:flex;align-items:center;font-family:'Fira Code',monospace;}
+.ticker-body{overflow:hidden;flex:1;}
+.ticker-track{display:flex;gap:28px;padding:9px 14px;white-space:nowrap;font-size:11px;font-family:'Fira Code',monospace;animation:scroll-l 40s linear infinite;}
+.ticker-track:hover{animation-play-state:paused;}
+@keyframes scroll-l{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.t-c{color:var(--tx2)}.t-v{color:var(--accent);font-weight:500}.t-u{color:var(--green)}.t-d{color:var(--red)}.t-s{color:var(--bdr2)}.t-h{color:var(--warn)}.t-n{color:var(--tx3)}
+
+/* SETUP SCREEN */
+.setup-card{background:var(--surf);border:1px solid var(--bdr);border-radius:var(--r);padding:24px 20px;margin-bottom:20px;}
+.setup-icon{font-size:28px;margin-bottom:10px;}
+.setup-title{font-size:17px;font-weight:700;margin-bottom:8px;}
+.setup-desc{font-size:13px;color:var(--tx2);line-height:1.6;margin-bottom:16px;}
+.setup-desc a{color:var(--accent);text-decoration:none;}
+.setup-steps{margin:0 0 16px;padding:0;list-style:none;}
+.setup-steps li{font-size:12px;color:var(--tx2);padding:7px 0;border-bottom:1px solid var(--bdr);display:flex;gap:10px;align-items:flex-start;line-height:1.5;}
+.setup-steps li:last-child{border-bottom:none;}
+.step-num{color:var(--accent);font-weight:700;font-family:'Fira Code',monospace;flex-shrink:0;font-size:11px;padding-top:1px;}
+.key-inp{width:100%;background:var(--bg);border:1px solid var(--bdr2);border-radius:var(--rsm);padding:13px 14px;color:var(--tx);font-size:15px;font-family:'Fira Code',monospace;outline:none;margin-bottom:10px;transition:border-color .15s;-webkit-appearance:none;appearance:none;}
+.key-inp:focus{border-color:var(--accent);}
+.key-inp::placeholder{color:var(--tx3);}
+.key-save-btn{width:100%;background:var(--accent);color:#000;border:none;border-radius:var(--rsm);padding:14px;font-weight:700;font-size:15px;font-family:'Space Grotesk',sans-serif;cursor:pointer;transition:opacity .15s;-webkit-tap-highlight-color:transparent;}
+.key-save-btn:active{opacity:.8;}
+.setup-note{font-size:11px;color:var(--tx3);margin-top:12px;font-family:'Fira Code',monospace;line-height:1.65;}
+.setup-note strong{color:var(--warn);}
+
+/* KEY STATUS BAR */
+.key-bar{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:rgba(0,232,143,.06);border:1px solid rgba(0,232,143,.15);border-radius:var(--rsm);margin-bottom:20px;font-size:11px;font-family:'Fira Code',monospace;}
+.key-bar-ok{color:var(--green);display:flex;align-items:center;gap:6px;}
+.key-bar-change{color:var(--tx3);cursor:pointer;text-decoration:underline;}
+
+/* TOPICS */
+.section-hd{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--tx3);margin-bottom:10px;font-family:'Fira Code',monospace;}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px;}
+.chip{display:flex;align-items:center;gap:5px;background:var(--surf2);border:1px solid var(--bdr2);border-radius:20px;padding:6px 12px 6px 9px;font-size:13px;font-weight:500;color:var(--tx);min-height:36px;-webkit-tap-highlight-color:transparent;}
+.chip-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;}
+.chip-rm{color:var(--tx3);font-size:16px;padding:2px 0 2px 4px;cursor:pointer;min-width:24px;text-align:center;}
+.add-row{display:flex;gap:8px;margin-bottom:20px;}
+.topic-inp{flex:1;background:var(--surf);border:1px solid var(--bdr2);border-radius:var(--rsm);padding:12px 14px;color:var(--tx);font-size:16px;font-family:'Space Grotesk',sans-serif;outline:none;transition:border-color .15s;-webkit-appearance:none;appearance:none;}
+.topic-inp::placeholder{color:var(--tx3);}
+.topic-inp:focus{border-color:var(--accent);}
+.btn-add{background:var(--surf2);border:1px solid var(--bdr2);border-radius:var(--rsm);padding:12px 16px;color:var(--tx);font-size:16px;font-weight:600;font-family:'Space Grotesk',sans-serif;cursor:pointer;white-space:nowrap;min-height:46px;-webkit-tap-highlight-color:transparent;}
+.btn-add:active{border-color:var(--accent);color:var(--accent);}
+
+/* STICKY FETCH BAR */
+.fetch-bar{position:fixed;bottom:0;left:0;right:0;padding:10px 16px calc(var(--sab) + 10px);background:linear-gradient(transparent,rgba(8,8,16,.97) 20%);z-index:100;display:flex;gap:10px;align-items:center;}
+.fetch-btn{flex:1;background:var(--accent);color:#000;border:none;border-radius:14px;padding:15px 20px;font-weight:700;font-size:15px;font-family:'Space Grotesk',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;-webkit-tap-highlight-color:transparent;}
+.fetch-btn:active{opacity:.8;}
+.fetch-btn:disabled{opacity:.45;cursor:not-allowed;}
+.filter-btn{background:var(--surf);border:1px solid var(--bdr2);border-radius:14px;padding:15px 14px;color:var(--tx2);font-size:18px;cursor:pointer;flex-shrink:0;-webkit-tap-highlight-color:transparent;}
+.filter-btn:active,.filter-btn.open{border-color:var(--accent);color:var(--accent);}
+
+/* STATUS */
+.status{font-size:12px;font-family:'Fira Code',monospace;color:var(--tx3);min-height:20px;margin-bottom:12px;display:flex;align-items:center;gap:6px;}
+.status.ok{color:var(--green);}
+.status.err{color:var(--red);}
+.status.loading{color:var(--warn);}
+.progress{height:2px;background:var(--bdr);border-radius:2px;margin-bottom:16px;overflow:hidden;display:none;}
+.progress.show{display:block;}
+.progress-fill{height:100%;background:var(--accent);border-radius:2px;width:0%;transition:width .3s ease;}
+.ts{font-size:11px;color:var(--tx3);font-family:'Fira Code',monospace;margin-bottom:14px;}
+
+/* CARDS */
+.feed{display:flex;flex-direction:column;gap:10px;}
+.card{background:var(--surf);border:1px solid var(--bdr);border-radius:var(--r);overflow:hidden;animation:fadeUp .35s ease both;-webkit-tap-highlight-color:transparent;}
+.card:active{opacity:.9;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.c-top{padding:14px 15px 12px;border-bottom:1px solid var(--bdr);display:flex;align-items:flex-start;gap:10px;}
+.c-badge{padding:3px 8px;border-radius:4px;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;flex-shrink:0;margin-top:2px;font-family:'Fira Code',monospace;white-space:nowrap;}
+.b-trump{background:rgba(255,102,51,.15);color:#ff6633;border:1px solid rgba(255,102,51,.3);}
+.b-epstein{background:rgba(170,68,255,.15);color:#aa44ff;border:1px solid rgba(170,68,255,.3);}
+.b-bitcoin{background:rgba(247,147,26,.15);color:#f7931a;border:1px solid rgba(247,147,26,.3);}
+.b-musk{background:rgba(29,161,242,.15);color:#1da1f2;border:1px solid rgba(29,161,242,.3);}
+.b-def{background:rgba(200,255,0,.08);color:var(--accent);border:1px solid rgba(200,255,0,.2);}
+.c-main{flex:1;min-width:0;}
+.c-title{font-family:'Instrument Serif',serif;font-size:16px;line-height:1.35;color:var(--tx);margin-bottom:7px;}
+.c-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.c-type{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:2px 6px;border-radius:3px;font-family:'Fira Code',monospace;}
+.t-breaking{background:rgba(255,68,102,.12);color:var(--red);}
+.t-factcheck{background:rgba(0,232,143,.1);color:var(--green);}
+.t-contrair{background:rgba(255,170,0,.1);color:var(--warn);}
+.t-onderzoek{background:rgba(200,255,0,.08);color:var(--accent);}
+.c-src{font-size:10px;color:var(--tx3);font-family:'Fira Code',monospace;}
+.c-body{padding:12px 15px;font-size:13.5px;line-height:1.65;color:var(--tx2);border-bottom:1px solid var(--bdr);}
+.c-check{padding:11px 15px;display:flex;gap:10px;align-items:flex-start;border-bottom:1px solid var(--bdr);}
+.c-vicon{width:26px;height:26px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;margin-top:1px;}
+.v-true .c-vicon{background:rgba(0,232,143,.12);color:var(--green);}
+.v-false .c-vicon{background:rgba(255,68,102,.12);color:var(--red);}
+.v-partly .c-vicon{background:rgba(255,170,0,.1);color:var(--warn);}
+.v-unknown .c-vicon{background:rgba(144,144,176,.08);color:var(--tx3);}
+.c-vlabel{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:3px;font-family:'Fira Code',monospace;}
+.v-true .c-vlabel{color:var(--green);}.v-false .c-vlabel{color:var(--red);}.v-partly .c-vlabel{color:var(--warn);}.v-unknown .c-vlabel{color:var(--tx3);}
+.c-vtext{font-size:12px;line-height:1.5;color:var(--tx2);}
+.c-signal{padding:9px 15px;font-size:12px;color:var(--tx3);font-style:italic;font-family:'Instrument Serif',serif;display:flex;align-items:center;gap:6px;}
+.c-signal::before{content:'→';font-style:normal;color:var(--accent);font-size:13px;font-family:monospace;}
+
+/* SKELETON */
+.skel{background:linear-gradient(90deg,var(--surf) 0%,var(--surf2) 50%,var(--surf) 100%);background-size:200% 100%;animation:shim 1.4s infinite;border-radius:4px;}
+@keyframes shim{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.sk-h{height:20px;width:65%;margin-bottom:8px;}.sk-m{height:13px;width:100%;margin-bottom:5px;}.sk-s{height:13px;width:50%;}
+
+/* EMPTY */
+.empty{text-align:center;padding:50px 16px;color:var(--tx3);}
+.empty-i{font-size:36px;margin-bottom:12px;}
+.empty-t{font-size:15px;font-weight:600;color:var(--tx2);margin-bottom:5px;}
+.empty-s{font-size:13px;}
+
+/* FILTER PANEL */
+.filter-panel{position:fixed;bottom:0;left:0;right:0;z-index:99;background:var(--surf);border-top:1px solid var(--bdr2);border-radius:20px 20px 0 0;padding:0 16px calc(var(--sab) + 80px);transform:translateY(100%);transition:transform .3s cubic-bezier(.32,0,.67,0);}
+.filter-panel.open{transform:translateY(0);}
+.fp-handle{width:36px;height:4px;background:var(--bdr2);border-radius:2px;margin:12px auto 16px;}
+.fp-title{font-size:12px;font-weight:700;color:var(--tx2);margin-bottom:10px;letter-spacing:1px;text-transform:uppercase;font-family:'Fira Code',monospace;}
+.fp-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px;}
+.fp-chip{background:var(--surf2);border:1px solid var(--bdr2);border-radius:20px;padding:8px 14px;font-size:13px;cursor:pointer;min-height:38px;display:flex;align-items:center;transition:all .15s;-webkit-tap-highlight-color:transparent;}
+.fp-chip.active{border-color:var(--accent);color:var(--accent);background:rgba(200,255,0,.06);}
+.fp-divider{border-top:1px solid var(--bdr);padding-top:12px;display:flex;justify-content:space-between;align-items:center;}
+.fp-keyinfo{font-size:11px;color:var(--tx3);font-family:'Fira Code',monospace;}
+.fp-keychange{font-size:11px;color:var(--tx3);text-decoration:underline;cursor:pointer;background:none;border:none;font-family:'Fira Code',monospace;padding:0;}
+
+/* FOOTER */
+.footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--bdr);font-size:10px;color:var(--tx3);line-height:1.7;font-family:'Fira Code',monospace;}
+.footer strong{color:var(--warn);}
+
+/* SPINNER */
+.spin{width:15px;height:15px;border:2px solid rgba(0,0,0,.2);border-top-color:#000;border-radius:50%;animation:rot .65s linear infinite;display:inline-block;}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+/* RESPONSIVE */
+@media(max-width:375px){.c-title{font-size:15px;}.hd-name{font-size:16px;}.ticker{display:none;}}
+@media(max-width:767px){.clock-txt{display:none;}}
+@media(min-width:768px){
+  .page{padding-top:28px;padding-bottom:120px;}
+  .hd-name{font-size:22px;}.c-title{font-size:18px;}
+  .fetch-bar{max-width:680px;left:50%;transform:translateX(-50%);}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hd">
+    <div class="hd-logo">
+      <div class="hd-icon">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.26 5.632L18.244 2.25z" fill="#000"/></svg>
+      </div>
+      <div>
+        <div class="hd-name">SIGNAL<em>/X</em></div>
+        <div class="hd-sub">Onafhankelijk · Fact-check · 24h</div>
+      </div>
+    </div>
+    <div class="hd-right">
+      <span class="clock-txt" id="clockEl"></span>
+      <div class="live-pill"><span class="live-dot"></span>LIVE</div>
+    </div>
+  </header>
+
+  <div class="ticker">
+    <div class="ticker-tag">⚡ NOW</div>
+    <div class="ticker-body"><div class="ticker-track" id="tickerTrack"></div></div>
+  </div>
+
+  <!-- API KEY SETUP (shown when no key stored) -->
+  <div id="setupScreen">
+    <div class="setup-card">
+      <div class="setup-icon">🔑</div>
+      <div class="setup-title">Eenmalig instellen</div>
+      <div class="setup-desc">
+        Dit dashboard heeft een <strong>Anthropic API key</strong> nodig om live nieuws op te halen. Eenmalig instellen, daarna werkt het automatisch.
+      </div>
+      <ol class="setup-steps">
+        <li><span class="step-num">1</span><span>Ga naar <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a> en maak een gratis account aan</span></li>
+        <li><span class="step-num">2</span><span>Klik op <strong>API Keys</strong> → <strong>Create Key</strong></span></li>
+        <li><span class="step-num">3</span><span>Kopieer de key (begint met <code style="color:var(--accent)">sk-ant-</code>)</span></li>
+        <li><span class="step-num">4</span><span>Plak hem hieronder en tik opslaan</span></li>
+      </ol>
+      <input class="key-inp" id="apiKeyInp" type="password" inputmode="text" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="sk-ant-api03-...">
+      <button class="key-save-btn" onclick="saveKey()">⚡ Opslaan &amp; starten</button>
+      <div class="setup-note">
+        <strong>🔒 Privacy:</strong> Je key wordt alleen lokaal op dit apparaat opgeslagen. Hij gaat rechtstreeks naar api.anthropic.com — nooit naar een andere server.<br><br>
+        💰 Kosten: ~€0.001 per zoekopdracht (Haiku model). Nieuwe accounts krijgen gratis credits.
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT (shown when key exists) -->
+  <div id="mainContent" style="display:none">
+
+    <div class="key-bar">
+      <span class="key-bar-ok">✓ API key actief</span>
+      <span class="key-bar-change" onclick="resetKey()">Wijzigen</span>
+    </div>
+
+    <div class="section-hd">Onderwerpen</div>
+    <div class="chips" id="chipsEl"></div>
+    <div class="add-row">
+      <input class="topic-inp" id="topicInp" type="text" inputmode="text" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Onderwerp toevoegen...">
+      <button class="btn-add" onclick="addTopic()">＋</button>
+    </div>
+
+    <div class="status" id="statusEl"></div>
+    <div class="progress" id="progressEl"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="ts" id="tsEl"></div>
+    <div class="feed" id="feedEl"></div>
+
+    <div class="footer">
+      <strong>⚠ DISCLAIMER</strong> — SIGNAL/X gebruikt Claude AI + websearch. Geblokkeerd: NOS, CNN, BBC, NYT, WaPo, RTL. Beschuldigingen zijn onbewezen tenzij rechterlijk vastgesteld. Geen financieel advies.
+    </div>
+  </div>
+
+</div>
+
+<!-- STICKY FETCH BAR -->
+<div class="fetch-bar" id="fetchBarEl" style="display:none">
+  <button class="filter-btn" id="filterBtnEl" onclick="toggleFilter()">☰</button>
+  <button class="fetch-btn" id="fetchBtnEl" onclick="fetchNews()">
+    <span id="fetchIconEl">⚡</span>
+    <span id="fetchLabelEl">Nieuws ophalen</span>
+  </button>
+</div>
+
+<!-- FILTER PANEL -->
+<div class="filter-panel" id="filterPanel">
+  <div class="fp-handle"></div>
+  <div class="fp-title">Snelle onderwerpen</div>
+  <div class="fp-row" id="presetRow"></div>
+  <div class="fp-divider">
+    <span class="fp-keyinfo" id="fpKeyShort"></span>
+    <button class="fp-keychange" onclick="resetKey();toggleFilter()">API key wijzigen</button>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+/* CLOCK */
+setInterval(()=>{ document.getElementById('clockEl').textContent=new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit',second:'2-digit'}); },1000);
+
+/* TICKER */
+(()=>{
+  const it=[
+    '<span class="t-c">BTC</span> <span class="t-v">$85.4K</span> <span class="t-u">+2.1%</span>',
+    '<span class="t-c">ETH</span> <span class="t-v">$3.2K</span> <span class="t-u">+1.4%</span>',
+    '<span class="t-c">SOL</span> <span class="t-v">$142</span> <span class="t-u">+0.8%</span>',
+    '<span class="t-c">DOGE</span> <span class="t-v">$0.19</span> <span class="t-d">-3.2%</span>',
+    '<span class="t-h">🔥 Trump</span> <span class="t-n">nieuwe tarieven EU</span>',
+    '<span class="t-h">📂 Epstein</span> <span class="t-n">FBI-docs vrijgegeven</span>',
+    '<span class="t-h">⚡ Bitcoin</span> <span class="t-n">El Salvador breidt uit</span>',
+    '<span class="t-h">🔍 DOGE</span> <span class="t-n">besparingen onderzocht</span>',
+  ];
+  const sep=' <span class="t-s">·</span> ';
+  const html=it.join(sep);
+  document.getElementById('tickerTrack').innerHTML=html+sep+html;
+})();
+
+/* API KEY */
+let apiKey='';
+function loadKey(){ try{ apiKey=localStorage.getItem('sx_apikey')||''; }catch(e){} return apiKey; }
+function saveKey(){
+  const v=document.getElementById('apiKeyInp').value.trim();
+  if(!v){ alert('Vul een API key in'); return; }
+  if(!v.startsWith('sk-ant')){ alert('Ongeldige key — moet beginnen met sk-ant-'); return; }
+  try{ localStorage.setItem('sx_apikey',v); }catch(e){ alert('Kon key niet opslaan: '+e.message); return; }
+  apiKey=v;
+  initMain();
+}
+function resetKey(){
+  try{ localStorage.removeItem('sx_apikey'); }catch(e){}
+  apiKey='';
+  document.getElementById('setupScreen').style.display='';
+  document.getElementById('mainContent').style.display='none';
+  document.getElementById('fetchBarEl').style.display='none';
+  document.getElementById('apiKeyInp').value='';
+}
+function initMain(){
+  document.getElementById('setupScreen').style.display='none';
+  document.getElementById('mainContent').style.display='';
+  document.getElementById('fetchBarEl').style.display='flex';
+  const short=apiKey.slice(0,14)+'...'+apiKey.slice(-4);
+  document.getElementById('fpKeyShort').textContent=short;
+  renderChips(); buildPresets(); loadCache();
+}
+loadKey();
+if(apiKey) initMain();
+
+/* TOPICS */
+const PRESETS=['Trump','Epstein lijst','Bitcoin','DOGE overheid','Gaza','AI regulering','Oekraïne','Goud','RFK Jr','Deepstate'];
+let topics=[];
+try{ topics=JSON.parse(localStorage.getItem('sx_topics')||'[]'); }catch(e){}
+if(!topics.length) topics=['Trump','Epstein lijst','Bitcoin','DOGE overheid'];
+function saveTopics(){ try{ localStorage.setItem('sx_topics',JSON.stringify(topics)); }catch(e){} }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function badgeClass(t){
+  const l=t.toLowerCase();
+  if(l.includes('trump')) return 'b-trump';
+  if(l.includes('epstein')) return 'b-epstein';
+  if(l.includes('bitcoin')||l.includes('btc')||l.includes('crypto')) return 'b-bitcoin';
+  if(l.includes('musk')||l.includes('elon')||l.includes('doge')) return 'b-musk';
+  return 'b-def';
+}
+function renderChips(){
+  document.getElementById('chipsEl').innerHTML=topics.map((t,i)=>`
+    <div class="chip"><span class="chip-dot"></span><span>${esc(t)}</span><span class="chip-rm" onclick="removeTopic(${i})">×</span></div>`).join('');
+}
+function addTopic(){
+  const inp=document.getElementById('topicInp');
+  const v=inp.value.trim();
+  if(!v||topics.includes(v)){inp.value='';return;}
+  topics.push(v); saveTopics(); renderChips(); buildPresets();
+  inp.value=''; inp.blur();
+}
+function removeTopic(i){ topics.splice(i,1); saveTopics(); renderChips(); buildPresets(); }
+document.getElementById('topicInp').addEventListener('keydown',e=>{ if(e.key==='Enter'){e.preventDefault();addTopic();} });
+
+/* FILTER */
+function buildPresets(){
+  document.getElementById('presetRow').innerHTML=PRESETS.map(p=>
+    `<div class="fp-chip ${topics.includes(p)?'active':''}" onclick="togglePreset('${esc(p)}')">${esc(p)}</div>`).join('');
+}
+function togglePreset(p){
+  const i=topics.indexOf(p);
+  if(i===-1) topics.push(p); else topics.splice(i,1);
+  saveTopics(); renderChips(); buildPresets();
+}
+let filterOpen=false;
+function toggleFilter(){
+  filterOpen=!filterOpen;
+  document.getElementById('filterPanel').classList.toggle('open',filterOpen);
+  document.getElementById('filterBtnEl').classList.toggle('open',filterOpen);
+}
+document.addEventListener('click',e=>{
+  if(filterOpen&&!document.getElementById('filterPanel').contains(e.target)&&!document.getElementById('filterBtnEl').contains(e.target)){
+    filterOpen=false;
+    document.getElementById('filterPanel').classList.remove('open');
+    document.getElementById('filterBtnEl').classList.remove('open');
+  }
+});
+
+/* UI */
+function setStatus(msg,cls=''){ const el=document.getElementById('statusEl'); el.className='status '+cls; el.innerHTML=msg; }
+function setProgress(pct){
+  const bar=document.getElementById('progressEl'),fill=document.getElementById('progressFill');
+  if(pct===null){bar.classList.remove('show');return;}
+  bar.classList.add('show'); fill.style.width=pct+'%';
+}
+function showSkeletons(n){
+  document.getElementById('feedEl').innerHTML=Array(n).fill(0).map(()=>`
+    <div class="card" style="cursor:default">
+      <div class="c-top" style="border-bottom:1px solid var(--bdr)"><div style="flex:1"><div class="skel sk-h"></div><div class="skel sk-m"></div></div></div>
+      <div class="c-body"><div class="skel sk-m"></div><div class="skel sk-m"></div><div class="skel sk-s"></div></div>
+    </div>`).join('');
+}
+function nowStr(){ return new Date().toLocaleString('nl-NL',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}); }
+
+/* FETCH */
+const BLOCKED='NOS,RTL Nieuws,BBC,CNN,MSNBC,Fox News,NYT,New York Times,Washington Post,WaPo,NBC News,CBS News,ABC News,NPR'.split(',');
+const PREFERRED='Reuters, AP News, Politico, The Hill, Al Jazeera, The Intercept, Substack, PACER, CoinDesk, Cointelegraph, ProPublica, The Free Press, Axios'.split(', ');
+
+async function api(payload){
+  const r=await fetch('https://api.anthropic.com/v1/messages',{
+    method:'POST',
+    headers:{
+      'Content-Type':'application/json',
+      'x-api-key':apiKey,
+      'anthropic-version':'2023-06-01',
+      'anthropic-dangerous-direct-browser-access':'true'
+    },
+    body:JSON.stringify(payload)
+  });
+  if(!r.ok){
+    const e=await r.json().catch(()=>({}));
+    const msg=e.error?.message||`HTTP ${r.status}`;
+    if(r.status===401) throw new Error('API key ongeldig. Tik ☰ → API key wijzigen.');
+    if(r.status===429) throw new Error('Te veel verzoeken. Even wachten en opnieuw proberen.');
+    throw new Error(msg);
+  }
+  return r.json();
+}
+
+async function fetchTopic(topic,today){
+  const d1=await api({
+    model:'claude-haiku-4-5-20251001', max_tokens:1000,
+    tools:[{type:'web_search_20250305',name:'web_search'}],
+    messages:[{role:'user',content:
+      `Today is ${today}. Find 1-2 specific, verifiable news items about "${topic}" from the LAST 24 HOURS.\n\n`+
+      `DO NOT use as primary source: ${BLOCKED.join(', ')}\n`+
+      `PREFER these independent sources: ${PREFERRED.join(', ')}\n\n`+
+      `Include exact facts (names, numbers, dates, locations). Note if verified or unverified.\n`+
+      `Reply with just the raw facts — no formatting, no headers, just sentences.`
+    }]
+  });
+  const facts=(d1.content||[]).map(b=>b.type==='text'?b.text:'').join('');
+  if(!facts.trim()) return [];
+
+  const d2=await api({
+    model:'claude-haiku-4-5-20251001', max_tokens:700,
+    system:'Output ONLY a valid JSON array. Start with [, end with ]. No prose, no markdown, no code fences.',
+    messages:[{role:'user',content:
+      `Convert these news facts about "${topic}" to a JSON array. Output ONLY the JSON:\n\n`+
+      `Facts:\n${facts}\n\n`+
+      `Format (1-2 items):\n`+
+      `[{"topic":"${topic}","title":"Nederlandse kop max 12 woorden","summary":"2-3 Nederlandse zinnen met specifieke feiten","verdict":"true|false|partly|unknown","verdictLabel":"BEVESTIGD|ONWAAR|DEELS WAAR|ONBEVESTIGD","verdictText":"Nederlandse uitleg van fact-check met bron","signal":"Waarom dit belangrijk is","type":"breaking|factcheck|contrair|onderzoek","bron":"bronnaam (geen mainstream)"}]`
+    }]
+  });
+  const txt=(d2.content||[]).map(b=>b.type==='text'?b.text:'').join('');
+  try{
+    const m=txt.match(/\[[\s\S]*\]/);
+    const p=JSON.parse(m?m[0]:txt);
+    return Array.isArray(p)?p:[];
+  }catch(e){
+    console.warn('Parse fail:',topic,txt.slice(0,200));
+    return [];
+  }
+}
+
+async function fetchNews(){
+  if(!apiKey){resetKey();return;}
+  if(!topics.length){setStatus('⚠ Voeg eerst onderwerpen toe','err');return;}
+  if(filterOpen) toggleFilter();
+
+  const btn=document.getElementById('fetchBtnEl');
+  const icon=document.getElementById('fetchIconEl');
+  const lbl=document.getElementById('fetchLabelEl');
+  btn.disabled=true; icon.innerHTML='<span class="spin"></span>'; lbl.textContent='Zoeken...';
+
+  const today=new Date().toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'});
+  const feed=document.getElementById('feedEl');
+  const allItems=[]; let done=0;
+
+  showSkeletons(Math.min(topics.length*2,5));
+  setProgress(5);
+  setStatus(`⟳ ${topics.length} onderwerpen ophalen...`,'loading');
+  feed.innerHTML='';
+
+  const promises=topics.map(topic=>
+    fetchTopic(topic,today)
+      .then(items=>{
+        done++;
+        setProgress(Math.round((done/topics.length)*90)+5);
+        setStatus(`⟳ ${done}/${topics.length} gereed — resultaten verschijnen live...`,'loading');
+        items.forEach(item=>{
+          allItems.push(item);
+          const w=document.createElement('div');
+          w.innerHTML=buildCard(item);
+          feed.appendChild(w.firstElementChild);
+        });
+      })
+      .catch(err=>{
+        done++;
+        if(err.message.includes('ongeldig')||err.message.includes('401')) throw err;
+        console.warn('Failed:',topic,err.message);
+      })
+  );
+
+  try{
+    await Promise.all(promises);
+    setProgress(100); setTimeout(()=>setProgress(null),600);
+    if(!allItems.length) throw new Error('Geen resultaten. Controleer je API key en internetverbinding.');
+    try{ localStorage.setItem('sx_cache',JSON.stringify(allItems)); localStorage.setItem('sx_time',nowStr()); }catch(e){}
+    document.getElementById('tsEl').textContent='⟳ Bijgewerkt: '+nowStr();
+    setStatus(`✓ ${allItems.length} items gevonden — onafhankelijke bronnen`,'ok');
+  }catch(err){
+    setProgress(null);
+    setStatus('✗ '+err.message,'err');
+    if(err.message.includes('ongeldig')) resetKey();
+    if(!allItems.length) feed.innerHTML=`<div class="empty"><div class="empty-i">📡</div><div class="empty-t">Fout opgetreden</div><div class="empty-s">${esc(err.message)}</div></div>`;
+  }finally{
+    btn.disabled=false; icon.textContent='⚡'; lbl.textContent='Vernieuwen';
+  }
+}
+
+/* CARD */
+function buildCard(item){
+  const badge=badgeClass(item.topic||'');
+  const v=item.verdict||'unknown';
+  const tcls='t-'+(item.type||'factcheck');
+  const tlab={breaking:'🔴 Breaking',factcheck:'✓ Fact-check',contrair:'⚡ Contrair',onderzoek:'🔍 Onderzoek'}[item.type]||'✓ Fact-check';
+  const vi={true:'✓',false:'✗',partly:'~',unknown:'?'}[v]||'?';
+  const sig=item.signal?`<div class="c-signal">${esc(item.signal)}</div>`:'';
+  return `<article class="card">
+    <div class="c-top">
+      <span class="c-badge ${badge}">${esc(item.topic||'')}</span>
+      <div class="c-main">
+        <div class="c-title">${esc(item.title||'')}</div>
+        <div class="c-meta">
+          <span class="c-type ${tcls}">${tlab}</span>
+          <span class="c-src">via ${esc(item.bron||'onbekend')}</span>
+        </div>
+      </div>
+    </div>
+    <div class="c-body">${esc(item.summary||'')}</div>
+    <div class="c-check v-${v}">
+      <div class="c-vicon">${vi}</div>
+      <div><div class="c-vlabel">${esc(item.verdictLabel||'FACT-CHECK')}</div><div class="c-vtext">${esc(item.verdictText||'')}</div></div>
+    </div>
+    ${sig}
+  </article>`;
+}
+
+/* CACHE */
+function loadCache(){
+  try{
+    const cached=localStorage.getItem('sx_cache');
+    const ct=localStorage.getItem('sx_time');
+    if(cached){
+      const items=JSON.parse(cached);
+      document.getElementById('feedEl').innerHTML=items.map(buildCard).join('');
+      document.getElementById('tsEl').textContent='⟳ Cache: '+ct;
+      setStatus('▷ Gecachde resultaten — tik Vernieuwen voor actueel','');
+    }
+  }catch(e){}
+}
+</script>
+</body>
+</html>
